@@ -11,33 +11,31 @@
     <dialog class="avatarDialog" id="avatarDialog">
         <form id="avatarForm" method="dialog">
             <section>
-                <p>
-                    <label for="avatar">Avatar:</label>
-                    <select name="avatar" id="avatar">
-                        <option>#️⃣</option>
-                        <option>💻</option>
-                        <option>😵‍💫</option>
-                        <option>🎮</option>
-                    </select>
-                </p>
-                <p>
+                <div class="avatarDiv">
+                    <div class="avatarPreview" id="avatarPreview"></div>
+                    <div class="buttonAvatarDiv">
+                        <a id="nextAvatarBtn">⬅️</a>
+                        <a id="prevAvatarBtn">➡️</a>
+                    </div>
+                </div>
+                <div class="nombreDiv">
                     <label for="nombre">Nombre:</label>
-                    <select name="nombre" id="nombre">
-                        <option>Ragonhh</option>
-                        <option>Stylish_IWNL</option>
-                        <option>iBlueWolf</option>
-                        <option>DeividG04</option>
-                    </select>
-                </p>
-                <p>
+                    <input type="text" name="nombre" id="nombre">
+                </div>
+                <div class="colorPickerDiv">
                     <label for="color">Color:</label>
-                    <select name="color" id="color">
-                        <option>purple</option>
-                        <option>green</option>
-                        <option>blue</option>
-                        <option>red</option>
-                    </select>
-                </p>
+                    <input class="colorPicker" type="color" list="presetColors" id="color">
+                    <datalist id="presetColors">
+                        <option>#448aff</option>
+                        <option>#1565c0</option>
+                        <option>#009688</option>
+                        <option>#8bc34a</option>
+                        <option>#ffc107</option>
+                        <option>#ff9800</option>
+                        <option>#f44336</option>
+                        <option>#ad1457</option>
+                    </datalist>
+                </div>
             </section>
             <menu>
                 <button id="cancel" type="reset">❌</button>

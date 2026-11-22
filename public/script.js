@@ -7,6 +7,12 @@ const editBtn = document.getElementById('editBtn')
 const avatarDialog = document.getElementById("avatarDialog");
 const cancelButton = document.getElementById("cancel");
 const avatarForm = document.getElementById("avatarForm");
+const avatarPreview = document.getElementById('avatarPreview');
+const nextAvatarBtn = document.getElementById('nextAvatarBtn');
+const prevAvatarBtn = document.getElementById('prevAvatarBtn');
+
+const avatars = ['😎', '😀', '🤣', '😶‍🌫️', '🤐', '😪', '😮']
+let currentAvatar = 0;
 
 formMsg.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -33,6 +39,8 @@ cancelButton.addEventListener("click", function () {
 });
 
 avatarForm.addEventListener('submit', function (e) {
+    console.log('avatar')
+
     e.preventDefault();
     const data = new FormData(avatarForm);
     const userData = {}
@@ -41,4 +49,19 @@ avatarForm.addEventListener('submit', function (e) {
     }
     socket.emit('edit avatar', userData);
     avatarDialog.close();
+});
+
+avatarPreview.innerText = avatars[currentAvatar];
+
+prevAvatarBtn.addEventListener("click", function () {
+    const index = ++currentAvatar // Arreglar este error: no pilla la variable
+    console.log(index)
+    if (index + 1 < avatarPreview.length) {
+        avatarPreview.innerText = avatars[index]
+    }
+});
+nextAvatarBtn.addEventListener("click", function () {
+    const index = --currentAvatar // Arreglar este error: no pilla la variable
+    console.log(index)
+    if (index - 1 !== 0) avatarPreview.innerText = avatars[index]
 });
