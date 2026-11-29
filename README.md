@@ -6,6 +6,7 @@ No hay historial.
 - [x] Personalización: nombre, color y emoji representativo
 - [ ] Mostrar tu avatarEmoji en la pantalla 
 - [ ] Cuando mandes un mensaje que aparezca un bocadillo arriba de tu avatarEmoji
+- [ ] Guardar en LocalStorage los datos del usuario
 - [ ] Movimiento libre por la pantalla (point and click)
 - [ ] Navegación
 
