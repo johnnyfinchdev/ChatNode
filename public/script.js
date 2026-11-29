@@ -27,7 +27,12 @@ formMsg.addEventListener('submit', function (e) {
 
 socket.on('chat message', function (data) {
     const item = document.createElement('li');
-    item.textContent = data.name + ': ' + data.msg;
+    const name = document.createElement('span')
+    name.innerText = data.user.nombre
+    name.style.color = data.user.color
+
+    item.append(name)
+    item.append(`: ${data.msg}`)
     messages.appendChild(item);
     messagesBox.scrollTo(0, messagesBox.scrollHeight);
 });
@@ -43,16 +48,11 @@ cancelButton.addEventListener("click", function () {
 
 applyButton.addEventListener('click', function (e) {
     e.preventDefault();
-
     const userData = {}
-
     if (avatarName.value === null || avatarName.value === undefined || avatarName.value === '') {
         errorName.innerText = 'Pon un nombre'
         return
     }
-
-    console.log(avatarName.value)
-
     userData.nombre = avatarName.value
     userData.color = avatarColor.value
     userData.avatar = avatars[currentAvatar]

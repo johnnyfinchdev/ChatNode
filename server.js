@@ -16,7 +16,9 @@ io.on('connection', (socket) => {
   // Listen for chat messages from clients
   socket.on('chat message', (msg) => {
     // Broadcast the message to all connected clients
-    io.emit('chat message', { msg, name: socket.client.id });
+    console.log(socket.userData)
+    if (socket.userData === undefined) socket.userData = { nombre: 'User', color: '#448aff', avatar: '😎' }
+    io.emit('chat message', { msg, user: socket.userData });
   });
 
   socket.on('disconnect', () => {
@@ -24,7 +26,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('edit avatar', (data) => {
-    console.log(data)
+    socket.userData = data
   });
 });
 
