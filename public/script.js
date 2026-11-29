@@ -35,6 +35,12 @@ socket.on('chat message', function (data) {
     item.append(`: ${data.msg}`)
     messages.appendChild(item);
     messagesBox.scrollTo(0, messagesBox.scrollHeight);
+
+    const avatar = document.createElement('avatar')
+    avatar.innerText = data.user.avatar
+
+    const background = document.getElementById('background')
+    background.append(avatar)
 });
 
 editBtn.addEventListener('click', function (e) {
