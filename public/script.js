@@ -37,6 +37,12 @@ socket.on('chat message', function (data) {
     messagesBox.scrollTo(0, messagesBox.scrollHeight);
 
     const avatar = document.createElement('avatar')
+    avatar.style.position = 'absolute'
+    avatar.style.top = '50%'
+    avatar.style.left = '50%'
+    avatar.style.transform = 'translate(-50%, -50%)'
+    avatar.style.fontSize = '50px'
+    avatar.style.padding = '10px'
     avatar.innerText = data.user.avatar
 
     const background = document.getElementById('background')

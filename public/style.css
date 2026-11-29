@@ -37,6 +37,7 @@ body,
     overflow-y: auto;
     scrollbar-color: rgb(32, 32, 32) rgb(100, 100, 100);
     scrollbar-width: thin;
+    z-index: 99;
 }
 
 .messages {
@@ -121,4 +122,12 @@ body,
 
 a {
     cursor: pointer;
+}
+
+#background {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background-color: brown;
+    z-index: 10;
 }
