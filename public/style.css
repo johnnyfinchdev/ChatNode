@@ -107,9 +107,6 @@ body,
     flex-direction: column;
 
 
-    a {
-        cursor: pointer;
-    }
 }
 
 .avatarPreview {
@@ -120,4 +117,8 @@ body,
     font-size: 150px;
     text-align: center;
     align-content: center;
+}
+
+a {
+    cursor: pointer;
 }

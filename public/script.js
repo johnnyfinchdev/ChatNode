@@ -6,6 +6,7 @@ const messagesBox = document.getElementById('messages-box');
 const editBtn = document.getElementById('editBtn')
 const avatarDialog = document.getElementById("avatarDialog");
 const cancelButton = document.getElementById("cancel");
+const applyButton = document.getElementById("apply");
 const avatarForm = document.getElementById("avatarForm");
 const avatarPreview = document.getElementById('avatarPreview');
 const nextAvatarBtn = document.getElementById('nextAvatarBtn');
@@ -38,9 +39,7 @@ cancelButton.addEventListener("click", function () {
     avatarDialog.close();
 });
 
-avatarForm.addEventListener('submit', function (e) {
-    console.log('avatar')
-
+applyButton.addEventListener('click', function (e) {
     e.preventDefault();
     const data = new FormData(avatarForm);
     const userData = {}
@@ -54,14 +53,17 @@ avatarForm.addEventListener('submit', function (e) {
 avatarPreview.innerText = avatars[currentAvatar];
 
 prevAvatarBtn.addEventListener("click", function () {
-    const index = ++currentAvatar // Arreglar este error: no pilla la variable
-    console.log(index)
-    if (index + 1 < avatarPreview.length) {
+    const index = currentAvatar - 1 // Arreglar este error: no pilla la variable
+    if (index > -1) {
         avatarPreview.innerText = avatars[index]
+        currentAvatar = index
     }
 });
 nextAvatarBtn.addEventListener("click", function () {
-    const index = --currentAvatar // Arreglar este error: no pilla la variable
-    console.log(index)
-    if (index - 1 !== 0) avatarPreview.innerText = avatars[index]
+    const index = currentAvatar + 1 // Arreglar este error: no pilla la variable
+    if (index < avatars.length) {
+        avatarPreview.innerText = avatars[index]
+        currentAvatar = index
+    }
+
 });
