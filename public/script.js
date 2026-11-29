@@ -7,10 +7,12 @@ const editBtn = document.getElementById('editBtn')
 const avatarDialog = document.getElementById("avatarDialog");
 const cancelButton = document.getElementById("cancel");
 const applyButton = document.getElementById("apply");
-const avatarForm = document.getElementById("avatarForm");
+const avatarName = document.getElementById("AvatarDialogNombre");
+const avatarColor = document.getElementById("AvatarDialogColor");
 const avatarPreview = document.getElementById('avatarPreview');
 const nextAvatarBtn = document.getElementById('nextAvatarBtn');
 const prevAvatarBtn = document.getElementById('prevAvatarBtn');
+const errorName = document.getElementById('errorName');
 
 const avatars = ['😎', '😀', '🤣', '😶‍🌫️', '🤐', '😪', '😮']
 let currentAvatar = 0;
@@ -41,11 +43,20 @@ cancelButton.addEventListener("click", function () {
 
 applyButton.addEventListener('click', function (e) {
     e.preventDefault();
-    const data = new FormData(avatarForm);
+
     const userData = {}
-    for (const [name, value] of data) {
-        userData[name] = value
+
+    if (avatarName.value === null || avatarName.value === undefined || avatarName.value === '') {
+        errorName.innerText = 'Pon un nombre'
+        return
     }
+
+    console.log(avatarName.value)
+
+    userData.nombre = avatarName.value
+    userData.color = avatarColor.value
+    userData.avatar = avatars[currentAvatar]
+
     socket.emit('edit avatar', userData);
     avatarDialog.close();
 });
