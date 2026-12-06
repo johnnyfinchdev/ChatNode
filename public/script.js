@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         item.append(`: ${data.msg}`)
         messages.appendChild(item);
         messagesBox.scrollTo(0, messagesBox.scrollHeight);
-
+        console.log(data.user)
         const avatar = document.createElement('avatar')
         avatar.style.position = 'absolute'
         avatar.style.top = '50%'
@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         avatar.style.fontSize = '50px'
         avatar.style.padding = '10px'
         avatar.innerText = data.user.avatar
+        avatar.id = data.user.id
 
         const background = document.getElementById('background')
         background.append(avatar)
