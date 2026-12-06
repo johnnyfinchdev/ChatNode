@@ -13,6 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextAvatarBtn = document.getElementById('nextAvatarBtn');
     const prevAvatarBtn = document.getElementById('prevAvatarBtn');
     const errorName = document.getElementById('errorName');
+    const background = document.getElementById('background')
+
+    let avatar = undefined;
 
     avatarDialog.showModal();
 
@@ -42,17 +45,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const isAvatarExist = document.getElementById(data.user.id)
         if (!isAvatarExist) {
-            const avatar = document.createElement('avatar')
+            avatar = document.createElement('avatar')
             avatar.style.position = 'absolute'
-            avatar.style.top = '50%'
-            avatar.style.left = '50%'
+            avatar.style.top = data.user.x
+            avatar.style.left = data.user.y
             avatar.style.transform = 'translate(-50%, -50%)'
             avatar.style.fontSize = '50px'
-            avatar.style.padding = '10px'
             avatar.innerText = data.user.avatar
+            avatar.style.cursor = 'pointer'
             avatar.id = data.user.id
 
-            const background = document.getElementById('background')
             background.append(avatar)
         }
 
@@ -103,4 +105,27 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     });
+
+    background.addEventListener('click', function (e) {
+        if (avatar) {
+            const x = e.pageX
+            const y = e.pageY
+            avatar.style.top = `${y}px`
+            avatar.style.left = `${x}px`
+            avatar.style.transform = 'translate(0%, 0%)'
+            if (userData) {
+                socket.emit('avatar move', { user: userData, x: x, y: y });
+            }
+        }
+    })
+
+    socket.on('avatar move', function (data) {
+        console.log(socket)
+        document.getElementById(data.user.id)
+        const x = data.x
+        const y = data.y
+        avatar.style.top = `${y}px`
+        avatar.style.left = `${x}px`
+        avatar.style.transform = 'translate(0%, 0%)'
+    })
 });
