@@ -131,3 +131,7 @@ a {
     background-color: brown;
     z-index: 10;
 }
+
+#errorName {
+    margin: 0px;
+}

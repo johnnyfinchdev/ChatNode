@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", (event) => {
+document.addEventListener("DOMContentLoaded", () => {
     const socket = io();
     const formMsg = document.getElementById('form');
     const inputMsg = document.getElementById('input');
@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", (event) => {
     const messagesBox = document.getElementById('messages-box');
     const editBtn = document.getElementById('editBtn')
     const avatarDialog = document.getElementById("avatarDialog");
-    const cancelButton = document.getElementById("cancel");
     const applyButton = document.getElementById("apply");
     const avatarName = document.getElementById("AvatarDialogNombre");
     const avatarColor = document.getElementById("AvatarDialogColor");
@@ -55,19 +54,23 @@ document.addEventListener("DOMContentLoaded", (event) => {
     editBtn.addEventListener('click', function (e) {
         e.preventDefault()
         avatarDialog.showModal();
-    })
-
-    cancelButton.addEventListener("click", function () {
-        avatarDialog.close();
     });
 
-    applyButton.addEventListener('click', function (e) {
-        e.preventDefault();
-        const userData = {}
+    avatarForm.addEventListener('submit', function (e) {
+        e.preventDefault()
         if (avatarName.value === null || avatarName.value === undefined || avatarName.value === '') {
             errorName.innerText = 'Pon un nombre'
             return
         }
+    })
+
+    applyButton.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (avatarName.value === null || avatarName.value === undefined || avatarName.value === '') {
+            errorName.innerText = 'Pon un nombre'
+            return
+        }
+        const userData = {}
         userData.nombre = avatarName.value
         userData.color = avatarColor.value
         userData.avatar = avatars[currentAvatar]
