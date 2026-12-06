@@ -35,21 +35,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
         item.append(name)
         item.append(`: ${data.msg}`)
+
         messages.appendChild(item);
         messagesBox.scrollTo(0, messagesBox.scrollHeight);
         console.log(data.user)
-        const avatar = document.createElement('avatar')
-        avatar.style.position = 'absolute'
-        avatar.style.top = '50%'
-        avatar.style.left = '50%'
-        avatar.style.transform = 'translate(-50%, -50%)'
-        avatar.style.fontSize = '50px'
-        avatar.style.padding = '10px'
-        avatar.innerText = data.user.avatar
-        avatar.id = data.user.id
 
-        const background = document.getElementById('background')
-        background.append(avatar)
+        const isAvatarExist = document.getElementById(data.user.id)
+        if (!isAvatarExist) {
+            const avatar = document.createElement('avatar')
+            avatar.style.position = 'absolute'
+            avatar.style.top = '50%'
+            avatar.style.left = '50%'
+            avatar.style.transform = 'translate(-50%, -50%)'
+            avatar.style.fontSize = '50px'
+            avatar.style.padding = '10px'
+            avatar.innerText = data.user.avatar
+            avatar.id = data.user.id
+
+            const background = document.getElementById('background')
+            background.append(avatar)
+        }
+
     });
 
     editBtn.addEventListener('click', function (e) {
