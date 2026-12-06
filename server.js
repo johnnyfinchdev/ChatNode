@@ -16,7 +16,14 @@ io.on('connection', (socket) => {
   // Listen for chat messages from clients
   socket.on('chat message', (msg) => {
     // Broadcast the message to all connected clients
-    if (socket.userData === undefined) socket.userData = { id: socket.client.id, nombre: 'User', color: '#448aff', avatar: '😎' }
+    if (socket.userData === undefined) socket.userData = {
+      id: socket.client.id,
+      x: '50%',
+      y: '50%',
+      nombre: 'User',
+      color: '#448aff',
+      avatar: '😎'
+    }
     io.emit('chat message', { msg, user: socket.userData });
   });
 
@@ -25,7 +32,17 @@ io.on('connection', (socket) => {
   });
 
   socket.on('edit avatar', (data) => {
-    socket.userData = { id: socket.client.id, ...data }
+    socket.userData = {
+      id: socket.client.id,
+      x: '50%',
+      y: '50%',
+      ...data
+    }
+  });
+
+  socket.on('avatar move', (data) => {
+    socket.userData = data
+    io.emit('avatar move', data)
   });
 });
 
