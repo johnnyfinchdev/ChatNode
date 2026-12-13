@@ -11,8 +11,6 @@ const io = new Server(server);
 app.use(express.static(path.join(__dirname, 'public')));
 
 io.on('connection', (socket) => {
-  console.log('User: ' + socket.client.id + ' connected');
-
   // Listen for chat messages from clients
   socket.on('chat message', (msg) => {
     // Broadcast the message to all connected clients
@@ -29,6 +27,7 @@ io.on('connection', (socket) => {
 
   socket.on('disconnect', () => {
     console.log('User: ' + socket.client.id + ' disconnected');
+    io.emit('avatar disconnect', socket.client.id)
   });
 
   socket.on('edit avatar', (data) => {
@@ -38,6 +37,7 @@ io.on('connection', (socket) => {
       y: '50%',
       ...data
     }
+    io.emit('avatarEdited', { user: socket.userData })
   });
 
   socket.on('avatar move', (data) => {

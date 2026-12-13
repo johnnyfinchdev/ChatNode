@@ -51,22 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
         messages.appendChild(item);
         messagesBox.scrollTo(0, messagesBox.scrollHeight);
         console.log(data.user)
-
-        const isAvatarExist = document.getElementById(data.user.id)
-        if (!isAvatarExist) {
-            avatar = document.createElement('avatar')
-            avatar.style.position = 'absolute'
-            avatar.style.top = data.user.x
-            avatar.style.left = data.user.y
-            avatar.style.transform = 'translate(-50%, -50%)'
-            avatar.style.fontSize = '50px'
-            avatar.innerText = data.user.avatar
-            avatar.style.cursor = 'pointer'
-            avatar.id = data.user.id
-
-            background.append(avatar)
-        }
-
+        spanwAvatar(data)
     });
 
     editBtn.addEventListener('click', function (e) {
@@ -88,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
             errorName.innerText = 'Pon un nombre'
             return
         }
-        const userData = {}
+        let userData = {}
         userData.nombre = avatarName.value
         userData.color = avatarColor.value
         userData.avatar = avatars[currentAvatar]
@@ -141,4 +126,30 @@ document.addEventListener("DOMContentLoaded", () => {
         avatar.style.left = `${x}px`
         avatar.style.transform = 'translate(0%, 0%)'
     })
+
+    socket.on('avatarEdited', function (data) {
+        spanwAvatar(data)
+    })
+
+    socket.on('avatar disconnect', function (data) {
+        document.getElementById(data).remove()
+    })
+
+    function spanwAvatar(data) {
+        const isAvatarExist = document.getElementById(data.user.id)
+        if (!isAvatarExist) {
+            avatar = document.createElement('avatar')
+            avatar.style.position = 'absolute'
+            avatar.style.top = data.user.x
+            avatar.style.left = data.user.y
+            avatar.style.transform = 'translate(-50%, -50%)'
+            avatar.style.fontSize = '50px'
+            avatar.innerText = data.user.avatar
+            avatar.style.cursor = 'pointer'
+            avatar.id = data.user.id
+
+            background.append(avatar)
+        }
+
+    }
 });
