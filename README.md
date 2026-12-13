@@ -6,7 +6,7 @@ No hay historial.
 - [x] Personalización: nombre, color y emoji representativo
 - [x] Mostrar tu avatarEmoji en la pantalla 
 - [ ] Cuando mandes un mensaje que aparezca un bocadillo arriba de tu avatarEmoji
-- [ ] Guardar en LocalStorage los datos del usuario
+- [x] Guardar en LocalStorage los datos del usuario
 - [x] Movimiento libre por la pantalla (point and click)
 - [ ] Mandar la posición de los avatares para que el resto vea que se mueve
 - [ ] Si se desconecta un usuario, el avatar debe desaparecer de la pantalla
