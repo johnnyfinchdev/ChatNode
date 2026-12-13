@@ -15,12 +15,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const errorName = document.getElementById('errorName');
     const background = document.getElementById('background')
 
+
     let avatar = undefined;
 
     avatarDialog.showModal();
 
     const avatars = ['😎', '😀', '🤣', '😶‍🌫️', '🤐', '😪', '😮']
     let currentAvatar = 0;
+
+    // Datos del usuario:
+    const name = localStorage.getItem("nameAvatar") ?? '';
+    const color = localStorage.getItem("colorAvatar") ?? '#448aff';
+    const emoji = localStorage.getItem("emojiAvatar") ?? 0;
+    avatarName.value = name
+    avatarColor.value = color
+    currentAvatar = Number(emoji)
 
     formMsg.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -84,6 +93,9 @@ document.addEventListener("DOMContentLoaded", () => {
         userData.color = avatarColor.value
         userData.avatar = avatars[currentAvatar]
 
+        localStorage.setItem("nameAvatar", userData.nombre);
+        localStorage.setItem("colorAvatar", userData.color);
+        localStorage.setItem("emojiAvatar", currentAvatar);
         socket.emit('edit avatar', userData);
         avatarDialog.close();
     });
@@ -99,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     nextAvatarBtn.addEventListener("click", function () {
         const index = currentAvatar + 1 // Arreglar este error: no pilla la variable
+        console.log(index)
         if (index < avatars.length) {
             avatarPreview.innerText = avatars[index]
             currentAvatar = index
